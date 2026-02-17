@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown, Code2, Database, GitBranch, GitCommit, GitPush, RefreshCw, Terminal } from 'lucide-react'
+import { ChevronDown, Code2, Database, GitBranch, GitCommit, Upload, RefreshCw, Terminal } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const COMMAND_GROUPS = [
@@ -25,11 +25,11 @@ const COMMAND_GROUPS = [
   },
   {
     label: 'Remote',
-    icon: GitPush,
+    icon: Upload,
     commands: [
-      { id: 'push', name: 'Push', icon: GitPush },
-      { id: 'pull', name: 'Pull', icon: GitPush },
-      { id: 'fetch', name: 'Fetch', icon: GitPush },
+      { id: 'push', name: 'Push', icon: Upload },
+      { id: 'pull', name: 'Pull', icon: Upload },
+      { id: 'fetch', name: 'Fetch', icon: Upload },
     ],
   },
 ]
