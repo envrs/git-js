@@ -26,7 +26,8 @@
     "next": "^16.1.6",
     "react": "^19.2.4",
     "simple-git": "workspace:^",
-    "tailwindcss": "^4.1.18"
+    "tailwindcss": "^4.1.18",
+    "turbo": "^2.8.9"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.1.4"

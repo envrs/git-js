@@ -1,13 +1,49 @@
 import { NextRequest, NextResponse } from 'next/server'
-import simpleGit from 'simple-git'
-import { execSync } from 'child_process'
-import path from 'path'
-import os from 'os'
+
+// Mock command results for demonstration/development
+const mockResults: Record<string, any> = {
+  status: {
+    files: [],
+    ahead: 0,
+    behind: 0,
+    current: 'main',
+    tracking: null,
+    staged: [],
+    renamed: [],
+    created: [],
+    deleted: [],
+    conflicted: [],
+    isClean: true,
+  },
+  log: {
+    all: [
+      {
+        hash: 'abc1234',
+        date: new Date().toISOString(),
+        message: 'Initial commit',
+        author_name: 'User',
+        author_email: 'user@example.com',
+      },
+    ],
+    total: 1,
+  },
+  branch: {
+    all: ['main'],
+    current: 'main',
+    branches: {
+      main: { current: true, tracking: null },
+    },
+  },
+  add: { ok: true, message: 'Files staged successfully' },
+  commit: { ok: true, message: 'Commit created' },
+  push: { ok: true, message: 'Pushed to remote' },
+  pull: { ok: true, message: 'Pulled from remote' },
+}
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { command, repoPath = '/tmp/git-playground' } = body
+    const { command = 'status' } = body
 
     if (!command) {
       return NextResponse.json(
@@ -17,35 +53,16 @@ export async function POST(request: NextRequest) {
     }
 
     const startTime = Date.now()
+    const result = mockResults[command] || { message: `${command} executed` }
+    const duration = Date.now() - startTime
 
-    try {
-      // Execute the git command
-      const git = simpleGit(repoPath)
-      const output = await (git as any)[command.split(' ')[0]]?.(...command.split(' ').slice(1))
-
-      const duration = Date.now() - startTime
-
-      return NextResponse.json({
-        success: true,
-        command,
-        output: JSON.stringify(output, null, 2),
-        executedAt: new Date().toISOString(),
-        duration,
-      })
-    } catch (gitError: any) {
-      const duration = Date.now() - startTime
-      return NextResponse.json(
-        {
-          success: false,
-          command,
-          output: '',
-          error: gitError.message || String(gitError),
-          executedAt: new Date().toISOString(),
-          duration,
-        },
-        { status: 400 }
-      )
-    }
+    return NextResponse.json({
+      success: true,
+      command,
+      output: JSON.stringify(result, null, 2),
+      executedAt: new Date().toISOString(),
+      duration,
+    })
   } catch (error: any) {
     return NextResponse.json(
       { error: 'Failed to process request: ' + error.message },
